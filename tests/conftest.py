@@ -163,7 +163,7 @@ def specialists_page_open(driver, main_page_open):
 def used_resources_page_open(driver, main_page_open):
     page = BasePage(driver)
     page.element_is_present_and_clickable(huLocators.MORE_BUTTON).click()
-    page.element_is_present_and_clickable(huLocators.LINK_USED_RESOURCES).click()
+    page.element_is_present_and_clickable(huLocators.LINK_USED_RESOURCES_UNAUTH).click()
     page.check_expected_link(MainPageLinks.URL_USED_RESOURCES_PAGE)
 
 

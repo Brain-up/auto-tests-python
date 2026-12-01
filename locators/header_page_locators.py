@@ -23,7 +23,7 @@ class HeaderUnauthorizedLocators:
     LINK_REGISTRATION_UNAUTH = (By.XPATH, "(//nav//a)[10]")
     LINK_SPECIALISTS_UNAUTH = (By.XPATH, "(//nav//a)[7]")
     LINK_TELEGRAM_UNAUTH = (By.XPATH, '//a[@href="https://t.me/BrainUpUsers"]')
-    LINK_USED_RESOURCES = (By.XPATH, "(//nav//a)[9]")
+    LINK_USED_RESOURCES_UNAUTH = (By.XPATH, "(//nav//a)[9]")
     LINKS_IN_MORE = (By.XPATH, "//div[contains(@class, 'bottom')]/a")       # to be deleted after refactoring
     # LINK_ABOUT = (By.XPATH, "//div[contains(@class, 'text-s')]/a[1]")
     # LINK_CONTACTS = (By.XPATH, "//div[contains(@class, 'bottom')]/a[3]")
