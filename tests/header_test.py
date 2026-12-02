@@ -263,6 +263,14 @@ class TestHeaderPage:
                 opened_page = page.click_on_contributors_link_unauth()
                 assert opened_page in hPD.set_unauth, "The Contributors link leads to an incorrect page after clicking"
 
+            @allure.title("""test_hpu_03.03.08 Verify the Used Resources link in the Header for an unauthorized user""")
+            def test_hpu_03_03_08_verify_unauth_used_resources_link(self, driver, main_page_open):
+                page = hPage(driver)
+                used_resources_link_unauth = page.check_used_resources_link_unauth()
+                used_resources_link_unauth_visibility = page.check_used_resources_link_unauth_visibility()
+                assert used_resources_link_unauth, "The Used Resources link is absent in the Header"
+                assert used_resources_link_unauth_visibility, "The Used Resources link is invisible"
+
             @pytest.mark.skip("Unstable test environment")
             @allure.title("""Verify if the external links in the Header for an unauthorized user 
             lead to correct pages after clicking""")
