@@ -278,6 +278,13 @@ class TestHeaderPage:
                 opened_page = page.click_on_used_resources_link_unauth()
                 assert opened_page in hPD.set_unauth, "The Used Resources link leads to an incorrect page"
 
+            @allure.title("""test_hpu.03.03.10 Verify the list of external links in the Header's dropdown 
+            for an unauthorized user""")
+            def test_hpu_03_03_10_verify_unauth_dropdown_external_links_list(self, driver, main_page_open):
+                page = hPage(driver)
+                external_links_in_dropdown = page.get_dropdown_external_links_unauth_list()
+                assert external_links_in_dropdown, "External links are not collected in the list"
+
             @pytest.mark.skip("Unstable test environment")
             @allure.title("""Verify if the external links in the Header for an unauthorized user 
             lead to correct pages after clicking""")

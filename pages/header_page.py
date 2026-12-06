@@ -126,6 +126,14 @@ class HeaderPage(BasePage):
         # print(*att5, len(att5), sep='\n')
         return links
 
+    @allure.step("""Get the list of the Donate, GitHub links 
+                (external links) in the More dropdown in the Header for an UNAUTHORIZED user  --  ACTUAL""")
+    def get_dropdown_external_links_unauth_list(self):
+        links = self.get_dropdown_links_unauth_list()[:2]
+        att5 = [element.get_attribute("href") for element in links]
+        print(*att5, len(att5), sep='\n')
+        return links
+
 
 
 
@@ -308,7 +316,7 @@ class HeaderPage(BasePage):
         self.element_is_present_and_clickable(self.locators.LINK_USED_RESOURCES_UNAUTH).click()
         Wait(self.driver, 10).until(EC.url_changes(current_url))
         current_url = self.get_current_tab_url()
-        print(current_url)
+        # print(current_url)
         return current_url
 
 
