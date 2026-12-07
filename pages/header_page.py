@@ -319,6 +319,38 @@ class HeaderPage(BasePage):
         # print(current_url)
         return current_url
 
+    @allure.step("""Click on external links in the Header 
+       and thereby open corresponding web pages on new tabs for unauthorized user  --  for review""")
+    def click_on_unauth_external_links_in_header(self):
+        opened_pages = []
+        # Click on the 'Donate' link
+        opened_pages.append(self.click_on_Donate_link_unauth())
+        # Click on the 'GitHub' link
+        opened_pages.append(self.click_on_GitHub_link_unauth())
+        print(opened_pages)
+        return opened_pages
+
+    @allure.step("Click on the 'Donate' link for UNAUTHORIZED user --  ACTUAL")
+    def click_on_Donate_link_unauth(self):
+        self.click_more_button()
+        self.element_is_present_and_clickable(self.locators.LINK_DONATE_UNAUTH).click()
+        self.driver.switch_to.window(self.driver.window_handles[1])
+        current_tab_url = self.get_current_tab_url()
+        print(current_tab_url)
+        self.driver.switch_to.window(self.driver.window_handles[0])
+        Wait(self.driver, 10).until(EC.url_changes(current_tab_url))
+        # print(current_tab_url)
+        return current_tab_url
+
+    @allure.step("Click on the 'GitHub' link for unauthorized user --  ACTUAL")
+    def click_on_GitHub_link_unauth(self):
+        self.click_more_button()
+        self.element_is_present_and_clickable(self.locators.LINK_GITHUB_UNAUTH).click()
+        self.driver.switch_to.window(self.driver.window_handles[1])
+        current_tab_url = self.get_current_tab_url()
+        print(current_tab_url)
+        return current_tab_url
+
 
 
 
@@ -427,33 +459,6 @@ class HeaderPage(BasePage):
 
 
     # Lists of links  --  to be deleted after review
-    @allure.step("""Get the list of links (internal and external) in the 'More' dropdown in the Header
-                 for every user -- FOR REVIEW""")
-    def get_list_of_links_in_more(self):
-        return self.elements_are_present(self.locators.LINKS_IN_MORE)
-
-    @allure.step("""Get the list of the 'Donate', 'GitHub' links (external links) 
-                    in the 'More' dropdown for an unauthorized user  -- FOR REVIEW""")
-    def get_list_of_external_links_in_more(self):
-        # return self.get_list_of_links_in_more()[4:6]
-        return self.get_list_of_links_in_more()[:3]
-
-    @allure.step("Get the general list of internal links in the Header for an unauthorized user""")
-    def get_list_of_internal_links(self):
-        links = self.get_list_of_links_unauth()
-        internal_links = []
-        for i in [0, 1, 5, 6, 7, 8, 9]:
-            internal_links.append(links[i])
-        return internal_links
-
-    @allure.step("Get the general list of external links in the Header for an unauthorized user""")
-    def get_list_of_external_links(self):
-        links = self.get_list_of_links()
-        external_links = []
-        for i in [2, 3, 4]:
-            external_links.append(links[i])
-        return external_links
-
     @allure.step("""Get the list of the 'About', 'Registration', 'Logo' links (direct internal links) 
     in the Header for an unauthorized user""")
     def get_list_of_direct_internal_links_unauth(self):
@@ -515,6 +520,9 @@ class HeaderPage(BasePage):
     @allure.step("Check the 'Logout' button is visible for an authorized user")
     def check_logout_button_visibility(self):
         return self.element_is_visible(self.locators1.LOGOUT_BUTTON)
+
+
+# Text for an AUTHORIZED user
 
     @allure.step("Check the user name is present in the Header for an authorized user")
     def check_user_name_presence(self):
@@ -793,41 +801,7 @@ class HeaderPage(BasePage):
 
 
 
-    @allure.step("""Click on external links in the Header 
-    and thereby open corresponding web pages on new tabs for unauthorized user""")
-    def click_on_unauth_external_links_in_header(self):
-        opened_pages = []
-        # Click on the 'Telegram' link
-        opened_pages.append(self.click_on_Telegram_link())
-        # Click on the 'GitHub' link
-        opened_pages.append(self.click_on_GitHub_link())      # to be continued
-        return opened_pages
 
-    @allure.step("Click on the 'Telegram' link for unauthorized user")
-    def click_on_Telegram_link(self):
-        self.element_is_present_and_clickable(self.locators.LINK_TELEGRAM).click()
-        self.driver.switch_to.window(self.driver.window_handles[1])
-        current_tab_url = self.get_current_tab_url()
-        # print(current_tab_url)
-        return current_tab_url
-
-    @allure.step("Click on the 'Donate' link for unauthorized user")
-    def click_on_Donate_link(self):
-        self.click_more_button()
-        self.element_is_present_and_clickable(self.locators.LINK_DONATE).click()
-        self.driver.switch_to.window(self.driver.window_handles[1])
-        current_tab_url = self.get_current_tab_url()
-        # print(current_tab_url)
-        return current_tab_url
-
-    @allure.step("Click on the 'GitHub' link for unauthorized user")
-    def click_on_GitHub_link(self):
-        self.click_more_button()
-        self.element_is_present_and_clickable(self.locators.LINK_GITHUB).click()
-        self.driver.switch_to.window(self.driver.window_handles[1])
-        current_tab_url = self.get_current_tab_url()
-        # print(current_tab_url)
-        return current_tab_url
 
 
 

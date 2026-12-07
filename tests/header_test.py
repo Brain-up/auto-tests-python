@@ -285,41 +285,30 @@ class TestHeaderPage:
                 external_links_in_dropdown = page.get_dropdown_external_links_unauth_list()
                 assert external_links_in_dropdown, "External links are not collected in the list"
 
-            @pytest.mark.skip("Unstable test environment")
-            @allure.title("""Verify if the external links in the Header for an unauthorized user 
-            lead to correct pages after clicking""")
-            def test_hpu_03_03_verify_unauth_external_links_lead_to_correct_pages(self, driver, main_page_open):
+            @allure.title("""test_hpu.03.03.11 Verify if the external Donate link in the Header for an unauthorized user 
+            leads to a correct page after clicking""")
+            def test_hpu_03_03_11_verify_unauth_donate_link_navigation(self, driver, main_page_open):
                 page = hPage(driver)
-                external_links_in_more = page.get_list_of_external_links_in_more()
-                opened_pages = page.click_on_unauth_external_links_in_header()
-                assert external_links_in_more, "External links are not collected in the list"
-                assert all(element in hPD.set_unauth for element in opened_pages), \
-                    "Some of external links lead to incorrect pages after clicking"
-
-            @allure.title("""Verify if the external Donate link in the Header for an unauthorized user 
-            leads to a correct page after click""")
-            def test_hpu_03_03_02_verify_unauth_donate_link_navigation(self, driver, main_page_open):
-                page = hPage(driver)
-                opened_page = page.click_on_Donate_link()
+                opened_page = page.click_on_Donate_link_unauth()
                 assert opened_page in hPD.set_unauth, "The Donate link leads to an incorrect page after clicking"
 
-            @allure.title("""Verify if the external GitHub link in the Header for an unauthorized user 
-            leads to a correct page after click""")
-            def test_hpu_03_03_03_verify_unauth_github_link_navigation(self, driver, main_page_open):
+            @allure.title("""test_hpu.03.03.12 Verify if the external GitHub link in the Header for an unauthorized user 
+            leads to a correct page after clicking""")
+            def test_hpu_03_03_12_verify_unauth_github_link_navigation(self, driver, main_page_open):
                 page = hPage(driver)
-                opened_page = page.click_on_GitHub_link()
+                opened_page = page.click_on_GitHub_link_unauth()
                 assert opened_page in hPD.set_unauth, "The GitHub link leads to an incorrect page after clicking"
 
-            @allure.title("""test_hpu_03.05 Verify the dropdown opens/closes after clicking on the More button 
+            @allure.title("""test_hpu_03.04 Verify the dropdown opens/closes after clicking on the More button 
             in the Header for an unauthorized user""")
-            def test_hpu_03_05_verify_unauth_more_button_click(self, driver, main_page_open):
+            def test_hpu_03_04_verify_unauth_more_button_click(self, driver, main_page_open):
                 page = hPage(driver)
                 button_click = page.check_dropdown_opens_and_closes_unauth()
                 assert button_click, "The dropdown isn't open/closed after clicking the 'More' button"
 
-            @allure.title("""test_hpu_03.06 Verify switching of the 'ru', 'en' buttons in the Header 
+            @allure.title("""test_hpu_03.05 Verify switching of the 'ru', 'en' buttons in the Header 
             for an unauthorized user""")
-            def test_hpu_03_06_verify_unauth_ru_en_buttons_switching(self, driver, main_page_open):
+            def test_hpu_03_05_verify_unauth_ru_en_buttons_switching(self, driver, main_page_open):
                 page = hPage(driver)
                 text_ru = page.check_language_change_ru_unauth()
                 text_en = page.check_language_change_en_unauth()
