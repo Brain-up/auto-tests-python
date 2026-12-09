@@ -139,6 +139,20 @@ class HeaderPage(BasePage):
 
 # Link properties for an UNAUTHORIZED user
 
+    @allure.step("Check if links are clickable in the Header for an UNAUTHORIZED user  --  ACTUAL")
+    def check_links_clickability_unauth(self):
+        return all(link.is_enabled() for link in self.get_list_of_links_unauth()[:9])
+
+    @allure.step("Get attribute 'href' of links in the Header for an UNAUTHORIZED user  --  ACTUAL")
+    def get_links_href_unauth(self):
+        return [element.get_attribute("href") for element in self.get_list_of_links_unauth()]
+
+    @allure.step("Get status codes of links in the Header for an UNAUTHORIZED user  --  ACTUAL")
+    def get_links_status_codes_unauth(self):
+        status_codes = [requests.head(link_href).status_code for link_href in self.get_links_href_unauth()]
+        # print(status_codes, len(status_codes), sep='\n')
+        return status_codes
+
     @allure.step("Check the About, Telegram, Registration, Logo links are visible for an UNAUTHORIZED user  --  ACTUAL")
     def check_direct_links_unauth_visibility(self):
         return all(link.is_displayed() for link in self.get_direct_links_unauth_list())
@@ -458,15 +472,7 @@ class HeaderPage(BasePage):
         return self.element_is_visible(self.locators1.LINK_PROFILE_AUTH)
 
 
-    # Lists of links  --  to be deleted after review
-    @allure.step("""Get the list of the 'About', 'Registration', 'Logo' links (direct internal links) 
-    in the Header for an unauthorized user""")
-    def get_list_of_direct_internal_links_unauth(self):
-        links = self.get_list_of_links_unauth()
-        direct_internal_links = []
-        for i in [1, 9, 0]:
-            direct_internal_links.append(links[i])
-        return direct_internal_links
+
 
 # Buttons for an UNAUTHORIZED user
 
@@ -566,9 +572,7 @@ class HeaderPage(BasePage):
         return [button.text for button in self.get_list_of_ru_en_buttons()]
 
     # Checks of links in the Header
-    @allure.step("Check if links are clickable in the Header for an unauthorized user")
-    def check_links_clickability_unauth(self):
-        return all(link.is_enabled() for link in self.get_list_of_links_unauth()[:9])
+
 
     @allure.step("Check if links are clickable in the Header for an authorized user")
     def check_links_clickability_auth(self):
@@ -578,22 +582,12 @@ class HeaderPage(BasePage):
     def get_tg_link_title(self):
         return self.get_link_title(self.locators.LINK_TELEGRAM)
 
-    @allure.step("Get attribute 'href' of links in the Header for an unauthorized user")
-    def get_links_href_unauth(self):
-        return [element.get_attribute("href") for element in self.get_list_of_links_unauth()]
-
     @allure.step("Get attribute 'href' of links in the Header for an authorized user")
     def get_links_href_auth(self):
         att = [element.get_attribute("href") for element in self.get_links_auth_list()]
         # print(*att, len(att), sep='\n')
         return att
         # return [element.get_attribute("href") for element in self.get_list_of_links_auth()]
-
-    @allure.step("Get status codes of links in the Header for an unauthorized user")
-    def get_links_status_codes_unauth(self):
-        status_codes = [requests.head(link_href).status_code for link_href in self.get_links_href_unauth()]
-        # print(status_codes, len(status_codes), sep='\n')
-        return status_codes
 
     @allure.step("Get status codes of links in the Header for an authorized user")
     def get_links_status_codes_auth(self):

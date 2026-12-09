@@ -1,6 +1,5 @@
 """Auto tests for verifying web elements in the Header of the site"""
 import allure
-import pytest
 
 from pages.header_page import HeaderPage as hPage
 from test_data.header_data import HeaderData as hPD
@@ -84,10 +83,32 @@ class TestHeaderPage:
                 assert all(element in hPD.ru_en_buttons_text for element in ru_en_buttons_text), \
                     "Text in 'ru-en' buttons mismatches valid values"
 
+        class TestUnHdPageImages:
+            @allure.title("""Verify presence, visibility and attributes of the image in the Logo link in the Header 
+               on the Start Unauthorized Page""")
+            def test_hpu_03_01_verify_unauth_logo_image(self, driver, main_page_open):
+                page = hPage(driver)
+                logo_image_presence = page.check_unauth_logo_image_presence()
+                logo_image_visibility = page.check_unauth_logo_image_visibility()
+                image_xmlns = page.get_xmlns_of_unauth_logo_image()
+                assert logo_image_presence, "An image in the Logo link is absent on the page"
+                assert logo_image_visibility, "The Logo image is invisible"
+                assert image_xmlns, "The xmlns attribute value of the Logo image is empty"
+                assert image_xmlns == hPD.logo_image_xmlns, \
+                    "The xmlns attribute of the Logo image mismatches valid value"
+
+            @allure.title("Verify size of the image in the Logo link in the Header on the Start Unauthorized Page")
+            def test_hpu_03_02_verify_unauth_logo_image_size(self, driver, main_page_open):
+                page = hPage(driver)
+                image_size = page.get_size_of_unauth_logo_image()
+                image_size_change = page.check_size_changes_of_unauth_logo_image()
+                assert image_size != 0, f"The image in the Logo image has not size"
+                assert image_size_change, "The Logo image size is changed"
+
         class TestUnHdPageLinks:
-            @allure.title("""test_hpu.03.01 Verify clickability, href, status code of links in the Header 
+            @allure.title("""test_hpu.04.01 Verify clickability, href, status code of links in the Header 
             for an unauthorized user""")
-            def test_hpu_03_01_verify_unauth_header_links(self, driver, main_page_open):
+            def test_hpu_04_01_verify_unauth_header_links(self, driver, main_page_open):
                 page = hPage(driver)
                 links_clickability = page.check_links_clickability_unauth()
                 links_href = page.get_links_href_unauth()
@@ -99,71 +120,71 @@ class TestHeaderPage:
                 assert all(element in hPD.link_status_codes for element in link_status_codes), \
                     "Status codes of links mismatch valid values"
 
-            @allure.title("""test_hpu.03.02 Verify the list of direct links in the Header 
+            @allure.title("""test_hpu.04.02 Verify the list of direct links in the Header 
             for an unauthorized user""")
-            def test_hpu_03_02_verify_unauth_direct_links_list(self, driver, main_page_open):
+            def test_hpu_04_02_verify_unauth_direct_links_list(self, driver, main_page_open):
                 page = hPage(driver)
                 direct_links = page.get_direct_links_unauth_list()
                 direct_links_visibility = page.check_direct_links_unauth_visibility()
                 assert direct_links, "Links are not collected in the list"
                 assert direct_links_visibility, "Direct links are invisible"
 
-            @allure.title("""test_hpu.03.02.00 Verify the list of direct internal links in the Header 
+            @allure.title("""test_hpu.04.03 Verify the list of direct internal links in the Header 
             for an unauthorized user """)
-            def test_hpu_03_02_00_verify_unauth_direct_internal_links_list(self, driver, main_page_open):
+            def test_hpu_04_03_verify_unauth_direct_internal_links_list(self, driver, main_page_open):
                 page = hPage(driver)
                 direct_internal_links = page.get_direct_internal_links_unauth_list()
                 assert direct_internal_links, "Links are not collected in the list"
 
-            @allure.title("""test_hpu.03.02.01 Verify if 3 direct internal links in the Header 
+            @allure.title("""test_hpu.04.03.01 Verify if 3 direct internal links in the Header 
             for an unauthorized user lead to correct pages after clicking""")
-            def test_hpu_03_02_01_verify_unauth_direct_internal_links_navigation(self, driver, main_page_open):
+            def test_hpu_04_03_01_verify_unauth_direct_internal_links_navigation(self, driver, main_page_open):
                 page = hPage(driver)
                 opened_pages = page.click_on_direct_internal_links_in_header_unauth()
                 assert all(element in hPD.set_unauth for element in opened_pages), \
                     "Some of direct internal links lead to incorrect pages after clicking"
 
-            @allure.title("""test_hpu_03.02.02 Verify the About link in the Header for an unauthorized user""")
-            def test_hpu_03_02_02_verify_unauth_about_link(self, driver, main_page_open):
+            @allure.title("""test_hpu_04.03.02 Verify the About link in the Header for an unauthorized user""")
+            def test_hpu_04_03_02_verify_unauth_about_link(self, driver, main_page_open):
                 page = hPage(driver)
                 about_link_unauth = page.check_about_link_unauth()
                 about_link_unauth_visibility = page.check_about_link_unauth_visibility()
                 assert about_link_unauth, "The About link is absent in the Header"
                 assert about_link_unauth_visibility, "The About link is invisible"
 
-            @allure.title("""test_hpu_03.02.03 Verify if the About link in the Header for an unauthorized user 
+            @allure.title("""test_hpu_04.03.03 Verify if the About link in the Header for an unauthorized user 
               leads to a correct page after clicking""")
-            def test_hpu_03_02_03_verify_unauth_about_link_navigation(self, driver, main_page_open):
+            def test_hpu_04_03_03_verify_unauth_about_link_navigation(self, driver, main_page_open):
                 page = hPage(driver)
                 opened_page = page.click_on_about_link_unauth()
                 assert opened_page in hPD.set_unauth, "The About link leads to an incorrect page after clicking"
 
-            @allure.title("""test_hpu_03.02.04 Verify the Registration link in the Header for an unauthorized user""")
-            def test_hpu_03_02_04_verify_unauth_registration_link(self, driver, main_page_open):
+            @allure.title("""test_hpu_04.03.04 Verify the Registration link in the Header for an unauthorized user""")
+            def test_hpu_04_03_04_verify_unauth_registration_link(self, driver, main_page_open):
                 page = hPage(driver)
                 registration_link_unauth = page.check_registration_link_unauth()
                 registration_link_unauth_visibility = page.check_registration_link_unauth_visibility()
                 assert registration_link_unauth, "The Registration link is absent in the Header"
                 assert registration_link_unauth_visibility, "The Registration link is invisible"
 
-            @allure.title("""test_hpu_03.02.05 Verify if the Registration link in the Header for an unauthorized user 
+            @allure.title("""test_hpu_04.03.05 Verify if the Registration link in the Header for an unauthorized user 
               leads to a correct page after clicking""")
-            def test_hpu_03_02_05_verify_unauth_registration_link_navigation(self, driver, main_page_open):
+            def test_hpu_04_03_05_verify_unauth_registration_link_navigation(self, driver, main_page_open):
                 page = hPage(driver)
                 opened_page = page.click_on_registration_link_unauth()
                 assert opened_page in hPD.set_unauth, "The Registration link leads to an incorrect page after clicking"
 
-            @allure.title("""test_hpu_03.02.06 Verify the Logo link in the Header for an unauthorized user""")
-            def test_hpu_03_02_06_verify_unauth_logo_link(self, driver, main_page_open):
+            @allure.title("""test_hpu_04.03.06 Verify the Logo link in the Header for an unauthorized user""")
+            def test_hpu_04_03_06_verify_unauth_logo_link(self, driver, main_page_open):
                 page = hPage(driver)
                 logo_link_unauth = page.check_logo_link_unauth()
                 logo_link_unauth_visibility = page.check_logo_link_unauth_visibility()
                 assert logo_link_unauth, "The Logo link is absent in the Header"
                 assert logo_link_unauth_visibility, "The Logo link is invisible"
 
-            @allure.title("""test_hpu_03.02.07 Verify if the Logo link in the Header for an unauthorized user 
+            @allure.title("""test_hpu_04.03.07 Verify if the Logo link in the Header for an unauthorized user 
             doesn't refresh the current page or lead to other pages after clicking""")
-            def test_hpu_03_02_07_verify_unauth_logo_link_navigation(self, driver, main_page_open):
+            def test_hpu_04_03_07_verify_unauth_logo_link_navigation(self, driver, main_page_open):
                 page = hPage(driver)
                 handles_before = driver.window_handles
                 initial_page_source = page.driver.page_source
@@ -177,24 +198,24 @@ class TestHeaderPage:
                 assert initial_page_url == current_page_url, \
                     "The Logo link in the Header leads to some page after clicking"
 
-            @allure.title("""test_hpu.03.02.08 Verify the list of direct external links in the Header 
+            @allure.title("""test_hpu.04.04 Verify the list of direct external links in the Header 
             for an unauthorized user """)
-            def test_hpu_03_02_08_verify_unauth_direct_external_links_list(self, driver, main_page_open):
+            def test_hpu_04_04_verify_unauth_direct_external_links_list(self, driver, main_page_open):
                 page = hPage(driver)
                 direct_external_links = page.get_direct_external_links_unauth_list()
                 assert direct_external_links, "Links are not collected in the list"
 
-            @allure.title("""test_hpu.03.02.09 Verify if direct external links in the Header (the Telegram link)
+            @allure.title("""test_hpu.04.04.01 Verify if direct external links in the Header (the Telegram link)
             for an unauthorized user lead to correct pages after clicking""")
-            def test_hpu_03_02_09_verify_unauth_direct_external_links_navigation(self, driver, main_page_open):
+            def test_hpu_04_04_01_verify_unauth_direct_external_links_navigation(self, driver, main_page_open):
                 page = hPage(driver)
                 opened_pages = page.click_on_direct_external_links_in_header_unauth()
                 assert all(element in hPD.set_unauth for element in opened_pages), \
                     "Some of direct external links lead to incorrect pages after clicking"
 
-            @allure.title("""test_hpu.03.03 Verify the list of links in the Header's dropdown
+            @allure.title("""test_hpu.04.05 Verify the list of links in the Header's dropdown
             for an unauthorized user""")
-            def test_hpu_03_03_verify_unauth_dropdown_links_list(self, driver, main_page_open):
+            def test_hpu_04_05_verify_unauth_dropdown_links_list(self, driver, main_page_open):
                 page = hPage(driver)
                 dropdown_links = page.get_dropdown_links_unauth_list()
                 dropdown_links_invisibility = page.check_dropdown_links_unauth_invisibility()
@@ -203,139 +224,118 @@ class TestHeaderPage:
                 assert dropdown_links_invisibility, "Links in the Header's dropdown are visible before clicking"
                 assert dropdown_links_visibility, "Links in the Header's dropdown are invisible after clicking"
 
-            @allure.title("""test_hpu.03.03.00 Verify the list of internal links in the Header's dropdown 
+            @allure.title("""test_hpu.04.06 Verify the list of internal links in the Header's dropdown 
             for an unauthorized user""")
-            def test_hpu_03_03_00_verify_unauth_dropdown_internal_links_list(self, driver, main_page_open):
+            def test_hpu_04_06_verify_unauth_dropdown_internal_links_list(self, driver, main_page_open):
                 page = hPage(driver)
                 internal_links_in_dropdown = page.get_dropdown_internal_links_unauth_list()
                 assert internal_links_in_dropdown, "Internal links are not collected in the list"
 
-            @allure.title("""test_hpu.03.03.01 Verify if internal links in the Header's dropdown 
+            @allure.title("""test_hpu.04.06.01 Verify if internal links in the Header's dropdown 
             for an unauthorized user lead to correct pages after clicking""")
-            def test_hpu_03_03_01_verify_unauth_dropdown_internal_links_navigation(self, driver, main_page_open):
+            def test_hpu_04_06_01_verify_unauth_dropdown_internal_links_navigation(self, driver, main_page_open):
                 page = hPage(driver)
                 opened_pages = page.click_on_dropdown_internal_links_in_header_unauth()
                 assert all(element in hPD.set_unauth for element in opened_pages), \
                     "Some of dropdown internal links lead to incorrect pages after clicking"
 
-            @allure.title("""test_hpu_03.03.02 Verify the Contacts link in the Header for an unauthorized user""")
-            def test_hpu_03_03_02_verify_unauth_contacts_link(self, driver, main_page_open):
+            @allure.title("""test_hpu_04.06.02 Verify the Contacts link in the Header for an unauthorized user""")
+            def test_hpu_04_06_02_verify_unauth_contacts_link(self, driver, main_page_open):
                 page = hPage(driver)
                 contacts_link_unauth = page.check_contacts_link_unauth()
                 contacts_link_unauth_visibility = page.check_contacts_link_unauth_visibility()
                 assert contacts_link_unauth, "The Contacts link is absent in the Header"
                 assert contacts_link_unauth_visibility, "The Contacts link is invisible"
 
-            @allure.title("""test_hpu_03.03.03 Verify if the Contacts link in the Header for an unauthorized user 
+            @allure.title("""test_hpu_04.06.03 Verify if the Contacts link in the Header for an unauthorized user 
               leads to a correct page after clicking""")
-            def test_hpu_03_03_03_verify_unauth_contacts_link_navigation(self, driver, main_page_open):
+            def test_hpu_04_06_03_verify_unauth_contacts_link_navigation(self, driver, main_page_open):
                 page = hPage(driver)
                 opened_page = page.click_on_contacts_link_unauth()
                 assert opened_page in hPD.set_unauth, "The Contacts link leads to an incorrect page after clicking"
 
-            @allure.title("""test_hpu_03.03.04 Verify the Specialists link in the Header for an unauthorized user""")
-            def test_hpu_03_03_04_verify_unauth_specialists_link(self, driver, main_page_open):
+            @allure.title("""test_hpu_04.06.04 Verify the Specialists link in the Header for an unauthorized user""")
+            def test_hpu_04_06_04_verify_unauth_specialists_link(self, driver, main_page_open):
                 page = hPage(driver)
                 specialists_link_unauth = page.check_specialists_link_unauth()
                 specialists_link_unauth_visibility = page.check_specialists_link_unauth_visibility()
                 assert specialists_link_unauth, "The Specialists link is absent in the Header"
                 assert specialists_link_unauth_visibility, "The Specialists link is invisible"
 
-            @allure.title("""test_hpu_03.03.05 Verify if the Specialists link in the Header for an unauthorized user 
+            @allure.title("""test_hpu_04.06.05 Verify if the Specialists link in the Header for an unauthorized user 
               leads to a correct page after clicking""")
-            def test_hpu_03_03_05_verify_unauth_specialists_link_navigation(self, driver, main_page_open):
+            def test_hpu_04_06_05_verify_unauth_specialists_link_navigation(self, driver, main_page_open):
                 page = hPage(driver)
                 opened_page = page.click_on_specialists_link_unauth()
                 assert opened_page in hPD.set_unauth, "The Specialists link leads to an incorrect page after clicking"
 
-            @allure.title("""test_hpu_03.03.06 Verify the Contributors link in the Header for an unauthorized user""")
-            def test_hpu_03_03_06_verify_unauth_contributors_link(self, driver, main_page_open):
+            @allure.title("""test_hpu_04.06.06 Verify the Contributors link in the Header for an unauthorized user""")
+            def test_hpu_04_06_06_verify_unauth_contributors_link(self, driver, main_page_open):
                 page = hPage(driver)
                 contributors_link_unauth = page.check_contributors_link_unauth()
                 contributors_link_unauth_visibility = page.check_contributors_link_unauth_visibility()
                 assert contributors_link_unauth, "The Contributors link is absent in the Header"
                 assert contributors_link_unauth_visibility, "The Contributors link is invisible"
 
-            @allure.title("""test_hpu_03.03.07 Verify if the Contributors link in the Header for an unauthorized user 
+            @allure.title("""test_hpu_04.06.07 Verify if the Contributors link in the Header for an unauthorized user 
               leads to a correct page after clicking""")
-            def test_hpu_03_03_07_verify_unauth_contributors_link_navigation(self, driver, main_page_open):
+            def test_hpu_04_06_07_verify_unauth_contributors_link_navigation(self, driver, main_page_open):
                 page = hPage(driver)
                 opened_page = page.click_on_contributors_link_unauth()
                 assert opened_page in hPD.set_unauth, "The Contributors link leads to an incorrect page after clicking"
 
-            @allure.title("""test_hpu_03.03.08 Verify the Used Resources link in the Header for an unauthorized user""")
-            def test_hpu_03_03_08_verify_unauth_used_resources_link(self, driver, main_page_open):
+            @allure.title("""test_hpu_04.06.08 Verify the Used Resources link in the Header for an unauthorized user""")
+            def test_hpu_04_06_08_verify_unauth_used_resources_link(self, driver, main_page_open):
                 page = hPage(driver)
                 used_resources_link_unauth = page.check_used_resources_link_unauth()
                 used_resources_link_unauth_visibility = page.check_used_resources_link_unauth_visibility()
                 assert used_resources_link_unauth, "The Used Resources link is absent in the Header"
                 assert used_resources_link_unauth_visibility, "The Used Resources link is invisible"
 
-            @allure.title("""test_hpu_03.03.09 Verify if the Used Resources link in the Header for an unauthorized user 
+            @allure.title("""test_hpu_04.06.09 Verify if the Used Resources link in the Header for an unauthorized user 
               leads to a correct page after clicking""")
-            def test_hpu_03_03_09_verify_unauth_used_resources_link_navigation(self, driver, main_page_open):
+            def test_hpu_04_06_09_verify_unauth_used_resources_link_navigation(self, driver, main_page_open):
                 page = hPage(driver)
                 opened_page = page.click_on_used_resources_link_unauth()
                 assert opened_page in hPD.set_unauth, "The Used Resources link leads to an incorrect page"
 
-            @allure.title("""test_hpu.03.03.10 Verify the list of external links in the Header's dropdown 
+            @allure.title("""test_hpu.04.07 Verify the list of external links in the Header's dropdown 
             for an unauthorized user""")
-            def test_hpu_03_03_10_verify_unauth_dropdown_external_links_list(self, driver, main_page_open):
+            def test_hpu_04_07_verify_unauth_dropdown_external_links_list(self, driver, main_page_open):
                 page = hPage(driver)
                 external_links_in_dropdown = page.get_dropdown_external_links_unauth_list()
                 assert external_links_in_dropdown, "External links are not collected in the list"
 
-            @allure.title("""test_hpu.03.03.11 Verify if the external Donate link in the Header for an unauthorized user 
+            @allure.title("""test_hpu.04.07.01 Verify if the external Donate link in the Header for an unauthorized user 
             leads to a correct page after clicking""")
-            def test_hpu_03_03_11_verify_unauth_donate_link_navigation(self, driver, main_page_open):
+            def test_hpu_04_07_01_verify_unauth_donate_link_navigation(self, driver, main_page_open):
                 page = hPage(driver)
                 opened_page = page.click_on_Donate_link_unauth()
                 assert opened_page in hPD.set_unauth, "The Donate link leads to an incorrect page after clicking"
 
-            @allure.title("""test_hpu.03.03.12 Verify if the external GitHub link in the Header for an unauthorized user 
+            @allure.title("""test_hpu.04.07.02 Verify if the external GitHub link in the Header for an unauthorized user 
             leads to a correct page after clicking""")
-            def test_hpu_03_03_12_verify_unauth_github_link_navigation(self, driver, main_page_open):
+            def test_hpu_04_07_02_verify_unauth_github_link_navigation(self, driver, main_page_open):
                 page = hPage(driver)
                 opened_page = page.click_on_GitHub_link_unauth()
                 assert opened_page in hPD.set_unauth, "The GitHub link leads to an incorrect page after clicking"
 
-            @allure.title("""test_hpu_03.04 Verify the dropdown opens/closes after clicking on the More button 
+        class TestUnHdPageButtons:
+            @allure.title("""test_hpu_05.01 Verify the dropdown opens/closes after clicking on the More button 
             in the Header for an unauthorized user""")
-            def test_hpu_03_04_verify_unauth_more_button_click(self, driver, main_page_open):
+            def test_hpu_05_01_verify_unauth_more_button_click(self, driver, main_page_open):
                 page = hPage(driver)
                 button_click = page.check_dropdown_opens_and_closes_unauth()
                 assert button_click, "The dropdown isn't open/closed after clicking the 'More' button"
 
-            @allure.title("""test_hpu_03.05 Verify switching of the 'ru', 'en' buttons in the Header 
+            @allure.title("""test_hpu_05.02 Verify switching of the 'ru', 'en' buttons in the Header 
             for an unauthorized user""")
-            def test_hpu_03_05_verify_unauth_ru_en_buttons_switching(self, driver, main_page_open):
+            def test_hpu_05_02_verify_unauth_ru_en_buttons_switching(self, driver, main_page_open):
                 page = hPage(driver)
                 text_ru = page.check_language_change_ru_unauth()
                 text_en = page.check_language_change_en_unauth()
                 assert text_ru == hPD.title_text_ru_unauth, "RU language isn't enabled after clicking the 'ru' button"
                 assert text_en == hPD.title_text_en_unauth, "EN language isn't enabled after clicking the 'en' button"
-
-        class TestUnHdPageImages:
-            @allure.title("""Verify presence, visibility and attributes of the image in the Logo link in the Header 
-               on the Start Unauthorized Page""")
-            def test_hpu_04_01_verify_unauth_logo_image(self, driver, main_page_open):
-                page = hPage(driver)
-                logo_image_presence = page.check_unauth_logo_image_presence()
-                logo_image_visibility = page.check_unauth_logo_image_visibility()
-                image_xmlns = page.get_xmlns_of_unauth_logo_image()
-                assert logo_image_presence, "An image in the Logo link is absent on the page"
-                assert logo_image_visibility, "The Logo image is invisible"
-                assert image_xmlns, "The xmlns attribute value of the Logo image is empty"
-                assert image_xmlns == hPD.logo_image_xmlns, \
-                    "The xmlns attribute of the Logo image mismatches valid value"
-
-            @allure.title("Verify size of the image in the Logo link in the Header on the Start Unauthorized Page")
-            def test_hpu_04_02_verify_unauth_logo_image_size(self, driver, main_page_open):
-                page = hPage(driver)
-                image_size = page.get_size_of_unauth_logo_image()
-                image_size_change = page.check_size_changes_of_unauth_logo_image()
-                assert image_size != 0, f"The image in the Logo image has not size"
-                assert image_size_change, "The Logo image size is changed"
 
     class TestAuthorizedHeaderPage:
         class TestAuHdPageStructure:
