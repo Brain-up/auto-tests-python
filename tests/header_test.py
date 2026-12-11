@@ -306,16 +306,24 @@ class TestHeaderPage:
                 external_links_in_dropdown = page.get_dropdown_external_links_unauth_list()
                 assert external_links_in_dropdown, "External links are not collected in the list"
 
-            @allure.title("""test_hpu.04.07.01 Verify if the external Donate link in the Header for an unauthorized user 
+            @allure.title("""test_hpu_04.07.01 Verify the Donate link link in the Header for an unauthorized user""")
+            def test_hpu_04_07_01_verify_unauth_donate_link(self, driver, main_page_open):
+                page = hPage(driver)
+                donate_link_unauth = page.check_donate_link_unauth()
+                donate_link_unauth_visibility = page.check_donate_link_unauth_visibility()
+                assert donate_link_unauth, "The Donate link is absent in the Header"
+                assert donate_link_unauth_visibility, "The Donate link is invisible"
+
+            @allure.title("""test_hpu.04.07.02 Verify if the Donate link in the Header for an unauthorized user 
             leads to a correct page after clicking""")
-            def test_hpu_04_07_01_verify_unauth_donate_link_navigation(self, driver, main_page_open):
+            def test_hpu_04_07_02_verify_unauth_donate_link_navigation(self, driver, main_page_open):
                 page = hPage(driver)
                 opened_page = page.click_on_Donate_link_unauth()
                 assert opened_page in hPD.set_unauth, "The Donate link leads to an incorrect page after clicking"
 
-            @allure.title("""test_hpu.04.07.02 Verify if the external GitHub link in the Header for an unauthorized user 
+            @allure.title("""test_hpu.04.07.03 Verify if the GitHub link in the Header for an unauthorized user 
             leads to a correct page after clicking""")
-            def test_hpu_04_07_02_verify_unauth_github_link_navigation(self, driver, main_page_open):
+            def test_hpu_04_07_03_verify_unauth_github_link_navigation(self, driver, main_page_open):
                 page = hPage(driver)
                 opened_page = page.click_on_GitHub_link_unauth()
                 assert opened_page in hPD.set_unauth, "The GitHub link leads to an incorrect page after clicking"
