@@ -71,7 +71,6 @@ class TestHeaderPage:
                 page = hPage(driver)
                 direct_links_text = page.get_text_in_direct_links_unauth()
                 links_in_more_text = page.get_text_of_links_in_more()
-                print(links_in_more_text)
                 buttons_text = page.get_text_in_buttons_unauth()
                 ru_en_buttons_text = page.get_text_in_ru_en_buttons()
                 assert all(element in hPD.links_text_unauth for element in direct_links_text), \
@@ -147,7 +146,7 @@ class TestHeaderPage:
             @allure.title("""test_hpu_04.03.02 Verify the About link in the Header for an unauthorized user""")
             def test_hpu_04_03_02_verify_unauth_about_link(self, driver, main_page_open):
                 page = hPage(driver)
-                about_link_unauth = page.check_about_link_unauth()
+                about_link_unauth = page.get_about_link_unauth()
                 about_link_unauth_visibility = page.check_about_link_unauth_visibility()
                 assert about_link_unauth, "The About link is absent in the Header"
                 assert about_link_unauth_visibility, "The About link is invisible"
@@ -162,7 +161,7 @@ class TestHeaderPage:
             @allure.title("""test_hpu_04.03.04 Verify the Registration link in the Header for an unauthorized user""")
             def test_hpu_04_03_04_verify_unauth_registration_link(self, driver, main_page_open):
                 page = hPage(driver)
-                registration_link_unauth = page.check_registration_link_unauth()
+                registration_link_unauth = page.get_registration_link_unauth()
                 registration_link_unauth_visibility = page.check_registration_link_unauth_visibility()
                 assert registration_link_unauth, "The Registration link is absent in the Header"
                 assert registration_link_unauth_visibility, "The Registration link is invisible"
@@ -177,7 +176,7 @@ class TestHeaderPage:
             @allure.title("""test_hpu_04.03.06 Verify the Logo link in the Header for an unauthorized user""")
             def test_hpu_04_03_06_verify_unauth_logo_link(self, driver, main_page_open):
                 page = hPage(driver)
-                logo_link_unauth = page.check_logo_link_unauth()
+                logo_link_unauth = page.get_logo_link_unauth()
                 logo_link_unauth_visibility = page.check_logo_link_unauth_visibility()
                 assert logo_link_unauth, "The Logo link is absent in the Header"
                 assert logo_link_unauth_visibility, "The Logo link is invisible"
@@ -242,7 +241,7 @@ class TestHeaderPage:
             @allure.title("""test_hpu_04.06.02 Verify the Contacts link in the Header for an unauthorized user""")
             def test_hpu_04_06_02_verify_unauth_contacts_link(self, driver, main_page_open):
                 page = hPage(driver)
-                contacts_link_unauth = page.check_contacts_link_unauth()
+                contacts_link_unauth = page.get_contacts_link_unauth()
                 contacts_link_unauth_visibility = page.check_contacts_link_unauth_visibility()
                 assert contacts_link_unauth, "The Contacts link is absent in the Header"
                 assert contacts_link_unauth_visibility, "The Contacts link is invisible"
@@ -257,7 +256,7 @@ class TestHeaderPage:
             @allure.title("""test_hpu_04.06.04 Verify the Specialists link in the Header for an unauthorized user""")
             def test_hpu_04_06_04_verify_unauth_specialists_link(self, driver, main_page_open):
                 page = hPage(driver)
-                specialists_link_unauth = page.check_specialists_link_unauth()
+                specialists_link_unauth = page.get_specialists_link_unauth()
                 specialists_link_unauth_visibility = page.check_specialists_link_unauth_visibility()
                 assert specialists_link_unauth, "The Specialists link is absent in the Header"
                 assert specialists_link_unauth_visibility, "The Specialists link is invisible"
@@ -272,7 +271,7 @@ class TestHeaderPage:
             @allure.title("""test_hpu_04.06.06 Verify the Contributors link in the Header for an unauthorized user""")
             def test_hpu_04_06_06_verify_unauth_contributors_link(self, driver, main_page_open):
                 page = hPage(driver)
-                contributors_link_unauth = page.check_contributors_link_unauth()
+                contributors_link_unauth = page.get_contributors_link_unauth()
                 contributors_link_unauth_visibility = page.check_contributors_link_unauth_visibility()
                 assert contributors_link_unauth, "The Contributors link is absent in the Header"
                 assert contributors_link_unauth_visibility, "The Contributors link is invisible"
@@ -287,7 +286,7 @@ class TestHeaderPage:
             @allure.title("""test_hpu_04.06.08 Verify the Used Resources link in the Header for an unauthorized user""")
             def test_hpu_04_06_08_verify_unauth_used_resources_link(self, driver, main_page_open):
                 page = hPage(driver)
-                used_resources_link_unauth = page.check_used_resources_link_unauth()
+                used_resources_link_unauth = page.get_used_resources_link_unauth()
                 used_resources_link_unauth_visibility = page.check_used_resources_link_unauth_visibility()
                 assert used_resources_link_unauth, "The Used Resources link is absent in the Header"
                 assert used_resources_link_unauth_visibility, "The Used Resources link is invisible"
@@ -306,10 +305,10 @@ class TestHeaderPage:
                 external_links_in_dropdown = page.get_dropdown_external_links_unauth_list()
                 assert external_links_in_dropdown, "External links are not collected in the list"
 
-            @allure.title("""test_hpu_04.07.01 Verify the Donate link link in the Header for an unauthorized user""")
+            @allure.title("""test_hpu_04.07.01 Verify the Donate link in the Header for an unauthorized user""")
             def test_hpu_04_07_01_verify_unauth_donate_link(self, driver, main_page_open):
                 page = hPage(driver)
-                donate_link_unauth = page.check_donate_link_unauth()
+                donate_link_unauth = page.get_donate_link_unauth()
                 donate_link_unauth_visibility = page.check_donate_link_unauth_visibility()
                 assert donate_link_unauth, "The Donate link is absent in the Header"
                 assert donate_link_unauth_visibility, "The Donate link is invisible"
@@ -321,9 +320,17 @@ class TestHeaderPage:
                 opened_page = page.click_on_Donate_link_unauth()
                 assert opened_page in hPD.set_unauth, "The Donate link leads to an incorrect page after clicking"
 
-            @allure.title("""test_hpu.04.07.03 Verify if the GitHub link in the Header for an unauthorized user 
+            @allure.title("""test_hpu_04.07.03 Verify the GitHub link in the Header for an unauthorized user""")
+            def test_hpu_04_07_03_verify_unauth_github_link(self, driver, main_page_open):
+                page = hPage(driver)
+                github_link_unauth = page.get_github_link_unauth()
+                github_link_unauth_visibility = page.check_github_link_unauth_visibility()
+                assert github_link_unauth, "The GitHub link is absent in the Header"
+                assert github_link_unauth_visibility, "The GitHub link is invisible"
+
+            @allure.title("""test_hpu.04.07.04 Verify if the GitHub link in the Header for an unauthorized user 
             leads to a correct page after clicking""")
-            def test_hpu_04_07_03_verify_unauth_github_link_navigation(self, driver, main_page_open):
+            def test_hpu_04_07_04_verify_unauth_github_link_navigation(self, driver, main_page_open):
                 page = hPage(driver)
                 opened_page = page.click_on_GitHub_link_unauth()
                 assert opened_page in hPD.set_unauth, "The GitHub link leads to an incorrect page after clicking"

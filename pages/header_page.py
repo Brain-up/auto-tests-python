@@ -131,7 +131,7 @@ class HeaderPage(BasePage):
     def get_dropdown_external_links_unauth_list(self):
         links = self.get_dropdown_links_unauth_list()[:2]
         att5 = [element.get_attribute("href") for element in links]
-        print(*att5, len(att5), sep='\n')
+        # print(*att5, len(att5), sep='\n')
         return links
 
 
@@ -169,7 +169,7 @@ class HeaderPage(BasePage):
         return all(link.is_displayed() for link in self.get_dropdown_links_unauth_list())
 
     @allure.step("Check the About link is present in the Header for an UNAUTHORIZED user  --  ACTUAL")
-    def check_about_link_unauth(self):
+    def get_about_link_unauth(self):
         return self.element_is_present(self.locators.LINK_ABOUT_UNAUTH)
 
     @allure.step("Check the About link is visible for an UNAUTHORIZED user  --  ACTUAL")
@@ -177,7 +177,7 @@ class HeaderPage(BasePage):
         return self.element_is_visible(self.locators.LINK_ABOUT_UNAUTH)
 
     @allure.step("Check the Registration link is present in the Header for an UNAUTHORIZED user  --  ACTUAL")
-    def check_registration_link_unauth(self):
+    def get_registration_link_unauth(self):
         return self.element_is_present(self.locators.LINK_REGISTRATION_UNAUTH)
 
     @allure.step("Check the Registration link is visible for an UNAUTHORIZED user  --  ACTUAL")
@@ -185,7 +185,7 @@ class HeaderPage(BasePage):
         return self.element_is_visible(self.locators.LINK_REGISTRATION_UNAUTH)
 
     @allure.step("Check the Logo link is present in the Header for an UNAUTHORIZED user  --  ACTUAL")
-    def check_logo_link_unauth(self):
+    def get_logo_link_unauth(self):
         return self.element_is_present(self.locators.LOGO_LINK_UNAUTH)
 
     @allure.step("Check the Logo link is visible for an UNAUTHORIZED user  --  ACTUAL")
@@ -193,7 +193,7 @@ class HeaderPage(BasePage):
         return self.element_is_visible(self.locators.LOGO_LINK_UNAUTH)
 
     @allure.step("Check the Contacts link is present in the Header for an UNAUTHORIZED user  --  ACTUAL")
-    def check_contacts_link_unauth(self):
+    def get_contacts_link_unauth(self):
         return self.element_is_present(self.locators.LINK_CONTACTS_UNAUTH)
 
     @allure.step("Check the Contacts link is visible for an UNAUTHORIZED user  --  ACTUAL")
@@ -202,7 +202,7 @@ class HeaderPage(BasePage):
         return self.element_is_visible(self.locators.LINK_CONTACTS_UNAUTH)
 
     @allure.step("Check the Specialists link is present in the Header for an UNAUTHORIZED user  --  ACTUAL")
-    def check_specialists_link_unauth(self):
+    def get_specialists_link_unauth(self):
         return self.element_is_present(self.locators.LINK_SPECIALISTS_UNAUTH)
 
     @allure.step("Check the Specialists link is visible for an UNAUTHORIZED user  --  ACTUAL")
@@ -211,7 +211,7 @@ class HeaderPage(BasePage):
         return self.element_is_visible(self.locators.LINK_SPECIALISTS_UNAUTH)
 
     @allure.step("Check the Contributors link is present in the Header for an UNAUTHORIZED user  --  ACTUAL")
-    def check_contributors_link_unauth(self):
+    def get_contributors_link_unauth(self):
         return self.element_is_present(self.locators.LINK_CONTRIBUTORS_UNAUTH)
 
     @allure.step("Check the Contributors link is visible for an UNAUTHORIZED user  --  ACTUAL")
@@ -220,7 +220,7 @@ class HeaderPage(BasePage):
         return self.element_is_visible(self.locators.LINK_CONTRIBUTORS_UNAUTH)
 
     @allure.step("Check the Used Resources link is present in the Header for an UNAUTHORIZED user  --  ACTUAL")
-    def check_used_resources_link_unauth(self):
+    def get_used_resources_link_unauth(self):
         return self.element_is_present(self.locators.LINK_USED_RESOURCES_UNAUTH)
 
     @allure.step("Check the Used Resources link is visible for an UNAUTHORIZED user  --  ACTUAL")
@@ -229,13 +229,22 @@ class HeaderPage(BasePage):
         return self.element_is_visible(self.locators.LINK_USED_RESOURCES_UNAUTH)
 
     @allure.step("Check the Donate link is present in the Header for an UNAUTHORIZED user  --  ACTUAL")
-    def check_donate_link_unauth(self):
+    def get_donate_link_unauth(self):
         return self.element_is_present(self.locators.LINK_DONATE_UNAUTH)
 
     @allure.step("Check the Donate link is visible for an UNAUTHORIZED user  --  ACTUAL")
     def check_donate_link_unauth_visibility(self):
         self.click_more_button()
         return self.element_is_visible(self.locators.LINK_DONATE_UNAUTH)
+
+    @allure.step("Check the GitHub link is present in the Header for an UNAUTHORIZED user  --  ACTUAL")
+    def get_github_link_unauth(self):
+        return self.element_is_present(self.locators.LINK_GITHUB_UNAUTH)
+
+    @allure.step("Check the GitHub link is visible for an UNAUTHORIZED user  --  ACTUAL")
+    def check_github_link_unauth_visibility(self):
+        self.click_more_button()
+        return self.element_is_visible(self.locators.LINK_GITHUB_UNAUTH)
 
 
 
@@ -359,7 +368,7 @@ class HeaderPage(BasePage):
         self.element_is_present_and_clickable(self.locators.LINK_DONATE_UNAUTH).click()
         self.driver.switch_to.window(self.driver.window_handles[1])
         current_tab_url = self.get_current_tab_url()
-        print(current_tab_url)
+        # print(current_tab_url)
         self.driver.switch_to.window(self.driver.window_handles[0])
         Wait(self.driver, 10).until(EC.url_changes(current_tab_url))
         # print(current_tab_url)
@@ -371,7 +380,7 @@ class HeaderPage(BasePage):
         self.element_is_present_and_clickable(self.locators.LINK_GITHUB_UNAUTH).click()
         self.driver.switch_to.window(self.driver.window_handles[1])
         current_tab_url = self.get_current_tab_url()
-        print(current_tab_url)
+        # print(current_tab_url)
         return current_tab_url
 
 
@@ -421,7 +430,7 @@ class HeaderPage(BasePage):
     def get_dropdown_links_auth_list(self):
         dropdown_auth_links = self.elements_are_present(self.locators1.DROPDOWN_LINKS_AUTH)
         att1 = [element.get_attribute("href") for element in dropdown_auth_links]
-        print(*att1, len(att1), sep='\n')
+        # print(*att1, len(att1), sep='\n')
         return dropdown_auth_links
 
     @allure.step("""Get the list of the Groups, Statistics, About, Contacts, Specialists, Contributors, Used Resources,
@@ -784,9 +793,9 @@ class HeaderPage(BasePage):
         self.element_is_present_and_clickable(self.locators1.LINK_GITHUB_AUTH).click()
         self.driver.switch_to.window(self.driver.window_handles[1])
         current_tab_url = self.get_current_tab_url()
-        print(current_tab_url)
+        # print(current_tab_url)
         self.driver.switch_to.window(self.driver.window_handles[0])
-        print(self.get_current_tab_url())
+        # print(self.get_current_tab_url())
         return current_tab_url
 
     @allure.step("Click on the 'Logo' link for an AUTHORIZED user  --  ACTUAL")
@@ -892,12 +901,12 @@ class HeaderPage(BasePage):
     @allure.step("Check for user logout after clicking on the button 'Logout' in the Header for an authorized user")
     def check_auth_user_logout(self):
         start_element = self.element_is_present(self.locators2.START_AUTHORIZED_PAGE_TITLE).text
-        print(start_element)
+        # print(start_element)
         self.click_logout_button_auth()
         # Waiting for the final URL
         Wait(self.driver, 60).until(lambda d: d.current_url.startswith("https://www.brainup.site/"))
         final_element = self.element_is_present(self.locators2.START_UNAUTHORIZED_PAGE_TITLE).text
-        print(final_element)
+        # print(final_element)
         return final_element
 
     # Checking images in the Header
