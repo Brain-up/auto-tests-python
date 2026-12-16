@@ -374,7 +374,7 @@ class HeaderPage(BasePage):
         # print(current_tab_url)
         return current_tab_url
 
-    @allure.step("Click on the 'GitHub' link for unauthorized user --  ACTUAL")
+    @allure.step("Click on the 'GitHub' link for UNAUTHORIZED user --  ACTUAL")
     def click_on_GitHub_link_unauth(self):
         self.click_more_button()
         self.element_is_present_and_clickable(self.locators.LINK_GITHUB_UNAUTH).click()
@@ -382,6 +382,18 @@ class HeaderPage(BasePage):
         current_tab_url = self.get_current_tab_url()
         # print(current_tab_url)
         return current_tab_url
+
+
+
+# Lists and properties of buttons for an UNAUTHORIZED user
+
+    @allure.step("Get the list of buttons in the Header for UNAUTHORIZED user --  ACTUAL")
+    def get_buttons_unauth_list(self):
+        return self.elements_are_present(self.locators.HEADER_BUTTONS_UNAUTH)
+
+    @allure.step("Check buttons are visible for UNAUTHORIZED user --  ACTUAL")
+    def check_buttons_unauth_visibility(self):
+        return all(button.is_displayed() for button in self.get_buttons_unauth_list())
 
 
 
@@ -492,23 +504,12 @@ class HeaderPage(BasePage):
 
 
 
-# Buttons for an UNAUTHORIZED user
-
-    @allure.step("Get the list of buttons in the Header for an unauthorized user")
-    def get_list_of_buttons_unauth(self):
-        return self.elements_are_present(self.locators.HEADER_BUTTONS)
-
-    @allure.step("Check buttons are visible for an unauthorized user")
-    def check_buttons_unauth_visibility(self):
-        return all(button.is_displayed() for button in self.get_list_of_buttons_unauth())
-
-
 
 # Buttons for an AUTHORIZED user
 
     @allure.step("Get the list of buttons in the Header for an authorized user")
-    def get_list_of_buttons_auth(self):
-        all_buttons = self.elements_are_present(self.locators.HEADER_BUTTONS)
+    def get_buttons_auth_list(self):
+        all_buttons = self.elements_are_present(self.locators1.HEADER_BUTTONS_AUTH)
         header_buttons = all_buttons[:3]
         header_buttons.append(all_buttons[-1])
         att = [element.get_attribute("type") for element in header_buttons]
@@ -519,7 +520,7 @@ class HeaderPage(BasePage):
 
     @allure.step("Check buttons are visible are visible for an authorized user")
     def check_buttons_auth_visibility(self):
-        return all(button.is_displayed() for button in self.get_list_of_buttons_auth())
+        return all(button.is_displayed() for button in self.get_buttons_auth_list())
 
     @allure.step("Get the list of 'ru' and 'en' buttons in the Header for unauthorized and authorized users")
     def get_list_of_ru_en_buttons(self):

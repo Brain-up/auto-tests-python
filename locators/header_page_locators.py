@@ -5,7 +5,7 @@ from selenium.webdriver.common.by import By
 
 class HeaderUnauthorizedLocators:
     DROPDOWN_LINKS_UNAUTH = (By.XPATH, "//div[contains(@class, 'bottom')]/a")
-    HEADER_BUTTONS = (By.XPATH, "//button")
+    HEADER_BUTTONS_UNAUTH = (By.XPATH, "//button")
     HEADER_CONTENT = (By.XPATH, "//div[contains(@class, 'header')]")
     HEADER_LINKS_UNAUTH = (By.XPATH, "//nav//a")
     HEADER_FIRST_LEVEL_ELEMENTS = (By.XPATH, "//div[contains(@class, 'header')]/*")
@@ -48,6 +48,7 @@ class HeaderUnauthorizedLocators:
 
 class HeaderAuthorizedLocators:
     DROPDOWN_LINKS_AUTH = (By.XPATH, "//div[contains(@class, 'bottom')]/a")
+    HEADER_BUTTONS_AUTH = (By.XPATH, "//button")
     HEADER_LINKS_AUTH = (By.XPATH, "//nav//a")
     HEADER_ICONS = (By.XPATH, "//nav//*[name()='svg']")
     HEADPHONE_ICON = (By.XPATH, "(//nav//*[name()='svg'])[2]")

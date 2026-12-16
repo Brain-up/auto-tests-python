@@ -51,15 +51,13 @@ class TestHeaderPage:
             def test_hpu_01_03_verify_unauth_header_structural_elements(self, driver, main_page_open):
                 page = hPage(driver)
                 header_links_unauth = page.get_list_of_links_unauth()
-                buttons_presence = page.get_list_of_buttons_unauth()
-                buttons_visibility = page.check_buttons_unauth_visibility()
+                header_buttons_unauth = page.get_buttons_unauth_list()
                 ru_en_buttons_presence = page.get_list_of_ru_en_buttons()
                 ru_en_buttons_visibility = page.check_ru_en_buttons_visibility()
                 more_button_presence = page.check_more_button_presence()
                 more_button_visibility = page.check_more_button_visibility()
                 assert header_links_unauth, "Links are absent in the Header"
-                assert buttons_presence, "Buttons are absent in the Header"
-                assert buttons_visibility, "Buttons are invisible"
+                assert header_buttons_unauth, "Buttons are absent in the Header"
                 assert ru_en_buttons_presence, "The 'ru' and 'en' buttons are absent in the Header"
                 assert ru_en_buttons_visibility, "The 'ru' and 'en' buttons are invisible"
                 assert more_button_presence, "The 'More' button is absent in the Header"
@@ -336,16 +334,22 @@ class TestHeaderPage:
                 assert opened_page in hPD.set_unauth, "The GitHub link leads to an incorrect page after clicking"
 
         class TestUnHdPageButtons:
-            @allure.title("""test_hpu_05.01 Verify the dropdown opens/closes after clicking on the More button 
+            @allure.title("""test_hpu.05.01 Verify visibility of buttons in the Header for an unauthorized user""")
+            def test_hpu_05_01_verify_unauth_header_buttons(self, driver, main_page_open):
+                page = hPage(driver)
+                buttons_visibility = page.check_buttons_unauth_visibility()
+                assert buttons_visibility, "Buttons are invisible"
+
+            @allure.title("""test_hpu_05.02 Verify the dropdown opens/closes after clicking on the More button 
             in the Header for an unauthorized user""")
-            def test_hpu_05_01_verify_unauth_more_button_click(self, driver, main_page_open):
+            def test_hpu_05_02_verify_unauth_more_button_click(self, driver, main_page_open):
                 page = hPage(driver)
                 button_click = page.check_dropdown_opens_and_closes_unauth()
                 assert button_click, "The dropdown isn't open/closed after clicking the 'More' button"
 
-            @allure.title("""test_hpu_05.02 Verify switching of the 'ru', 'en' buttons in the Header 
+            @allure.title("""test_hpu_05.03 Verify switching of the 'ru', 'en' buttons in the Header 
             for an unauthorized user""")
-            def test_hpu_05_02_verify_unauth_ru_en_buttons_switching(self, driver, main_page_open):
+            def test_hpu_05_03_verify_unauth_ru_en_buttons_switching(self, driver, main_page_open):
                 page = hPage(driver)
                 text_ru = page.check_language_change_ru_unauth()
                 text_en = page.check_language_change_en_unauth()
@@ -398,7 +402,7 @@ class TestHeaderPage:
                 header_links_auth = page.get_links_auth_list()
                 profile_link_presence = page.check_profile_link_presence()
                 profile_link_visibility = page.check_profile_link_visibility()
-                buttons_presence = page.get_list_of_buttons_auth()
+                header_buttons_auth = page.get_buttons_auth_list()
                 buttons_visibility = page.check_buttons_auth_visibility()
                 ru_en_buttons_presence = page.get_list_of_ru_en_buttons()
                 ru_en_buttons_visibility = page.check_ru_en_buttons_visibility()
@@ -409,7 +413,7 @@ class TestHeaderPage:
                 assert header_links_auth, "Links are absent in the Header"
                 assert profile_link_presence, "The 'Profile' link is absent in the Header"
                 assert profile_link_visibility, "The 'Profile' link is invisible"
-                assert buttons_presence, "Buttons are absent in the Header"
+                assert header_buttons_auth, "Buttons are absent in the Header"
                 assert buttons_visibility, "Buttons are invisible"
                 assert ru_en_buttons_presence, "The 'ru' and 'en' buttons are absent in the Header"
                 assert ru_en_buttons_visibility, "The 'ru' and 'en' buttons are invisible"
