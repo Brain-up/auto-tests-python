@@ -395,6 +395,11 @@ class HeaderPage(BasePage):
     def check_buttons_unauth_visibility(self):
         return all(button.is_displayed() for button in self.get_buttons_unauth_list())
 
+# Lists and properties of buttons for an UNAUTHORIZED user
+
+    @allure.step("Get text in buttons in the Header for an unauthorized user")
+    def get_text_in_buttons_unauth(self):
+        return [button.text for button in self.get_buttons_unauth_list()]
 
 
 
@@ -578,20 +583,18 @@ class HeaderPage(BasePage):
         return more_links_text
         # return [link.text for link in self.get_list_of_links_in_more()]
 
-    @allure.step("Get text in buttons in the Header for an unauthorized user")
-    def get_text_in_buttons_unauth(self):
-        return [button.text for button in self.get_list_of_buttons_unauth()]
+
 
     @allure.step("Get text in buttons in the Header for an authorized user")
     def get_text_in_buttons_auth(self):
-        return [button.text for button in self.get_list_of_buttons_auth()[:3]]
+        return [button.text for button in self.get_buttons_auth_list()[:3]]
 
     @allure.step("Get text in 'ru' and 'en' buttons in the Header")
     def get_text_in_ru_en_buttons(self):
         return [button.text for button in self.get_list_of_ru_en_buttons()]
 
-    # Checks of links in the Header
 
+    # Checks of links in the Header
 
     @allure.step("Check if links are clickable in the Header for an authorized user")
     def check_links_clickability_auth(self):

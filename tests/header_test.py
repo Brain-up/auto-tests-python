@@ -64,7 +64,8 @@ class TestHeaderPage:
                 assert more_button_visibility, "The 'More' button is invisible"
 
         class TestUnHdPageText:
-            @allure.title("Verify values of the text in links, buttons in the Header for an unauthorized user")
+            @allure.title("""test_hpu_02.01 Verify values of the text in links, buttons iin the Header 
+            for an unauthorized user""")
             def test_hpu_02_01_verify_unauth_text_in_links_and_buttons(self, driver, main_page_open):
                 page = hPage(driver)
                 direct_links_text = page.get_text_in_direct_links_unauth()
