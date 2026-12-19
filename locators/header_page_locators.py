@@ -43,6 +43,7 @@ class HeaderUnauthorizedLocators:
     EN_BUTTON = (By.XPATH, "(//span/button)[2]")
     RU_BUTTON = (By.XPATH, "(//span/button)[1]")
     RU_EN_BUTTONS = (By.XPATH, "//span/button")
+    RU_EN_BUTTONS_UNAUTH = (By.XPATH, "//span/button")
     RU_EN_BUTTONS_SECTION = (By.XPATH, "//nav//span")
 
 

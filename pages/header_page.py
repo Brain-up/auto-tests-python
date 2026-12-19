@@ -395,6 +395,17 @@ class HeaderPage(BasePage):
     def check_buttons_unauth_visibility(self):
         return all(button.is_displayed() for button in self.get_buttons_unauth_list())
 
+    @allure.step("Get the list of 'ru' and 'en' buttons in the Header for UNAUTHORIZED user --  ACTUAL")
+    def get_ru_en_buttons_unauth_list(self):
+        return self.elements_are_present(self.locators.RU_EN_BUTTONS_UNAUTH)
+
+    @allure.step("Check if 'ru' and 'en' buttons are visible for UNAUTHORIZED user --  ACTUAL")
+    def check_ru_en_buttons_unauth_visibility(self):
+        return all(element.is_displayed() for element in self.get_ru_en_buttons_unauth_list())
+
+
+
+
 # Lists and properties of buttons for an UNAUTHORIZED user
 
     @allure.step("Get text in buttons in the Header for an unauthorized user")
