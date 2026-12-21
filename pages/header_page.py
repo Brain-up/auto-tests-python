@@ -395,13 +395,28 @@ class HeaderPage(BasePage):
     def check_buttons_unauth_visibility(self):
         return all(button.is_displayed() for button in self.get_buttons_unauth_list())
 
-    @allure.step("Get the list of 'ru' and 'en' buttons in the Header for UNAUTHORIZED user --  ACTUAL")
+    @allure.step("Get the list of 'RU' and 'EN' buttons in the Header for UNAUTHORIZED user --  ACTUAL")
     def get_ru_en_buttons_unauth_list(self):
         return self.elements_are_present(self.locators.RU_EN_BUTTONS_UNAUTH)
 
-    @allure.step("Check if 'ru' and 'en' buttons are visible for UNAUTHORIZED user --  ACTUAL")
+    @allure.step("Check if 'RU' and 'EN' buttons are visible for UNAUTHORIZED user --  ACTUAL")
     def check_ru_en_buttons_unauth_visibility(self):
         return all(element.is_displayed() for element in self.get_ru_en_buttons_unauth_list())
+
+
+# Lists and properties of buttons for an UNAUTHORIZED user
+
+    @allure.step("""Check for language change to RU on the page after clicking the 'RU' button 
+    for UNAUTHORIZED user --  ACTUAL""")
+    def check_language_change_ru_unauth(self):
+        self.click_on_ru_button()
+        return self.element_is_present(self.locators2.START_UNAUTHORIZED_PAGE_TITLE).text
+
+    @allure.step("""Check for language change to EN on the page after clicking the button 'EN' 
+    for UNAUTHORIZED user --  ACTUAL""")
+    def check_language_change_en_unauth(self):
+        self.click_on_en_button()
+        return self.element_is_present(self.locators2.START_UNAUTHORIZED_PAGE_TITLE).text
 
 
 
@@ -882,16 +897,6 @@ class HeaderPage(BasePage):
     @allure.step("Click on the 'en' button in the Header for every user")
     def click_on_en_button(self):
         self.element_is_present_and_clickable(self.locators.EN_BUTTON).click()
-
-    @allure.step("Check for language change to RU on the page after clicking the button 'ru' for an unauthorized user")
-    def check_language_change_ru_unauth(self):
-        self.click_on_ru_button()
-        return self.element_is_present(self.locators2.START_UNAUTHORIZED_PAGE_TITLE).text
-
-    @allure.step("Check for language change to EN on the page after clicking the button 'en' for an unauthorized user")
-    def check_language_change_en_unauth(self):
-        self.click_on_en_button()
-        return self.element_is_present(self.locators2.START_UNAUTHORIZED_PAGE_TITLE).text
 
     @allure.step("Check for language change to RU on the page after clicking the button 'ru' for an authorized user")
     def check_language_change_ru_auth(self):
