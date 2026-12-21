@@ -346,16 +346,23 @@ class TestHeaderPage:
                 assert ru_en_buttons, "The 'ru' and 'en' buttons are absent in the Header"
                 assert ru_en_buttons_visibility, "The 'ru' and 'en' buttons are invisible"
 
-            @allure.title("""test_hpu_05.03 Verify the dropdown opens/closes after clicking on the More button 
+            @allure.title("""test_hpu_05.03 Verify the 'ru' button clickability in the Header 
+            for an unauthorized user""")
+            def test_hpu_05_03_verify_unauth_ru_button_clickability(self, driver, main_page_open):
+                page = hPage(driver)
+                text_ru = page.check_language_change_ru_unauth()
+                assert text_ru == hPD.title_text_ru_unauth, "RU language isn't enabled after clicking the 'ru' button"
+
+            @allure.title("""test_hpu_05.04 Verify the dropdown opens/closes after clicking on the More button 
             in the Header for an unauthorized user""")
-            def test_hpu_05_03_verify_unauth_more_button_click(self, driver, main_page_open):
+            def test_hpu_05_04_verify_unauth_more_button_click(self, driver, main_page_open):
                 page = hPage(driver)
                 button_click = page.check_dropdown_opens_and_closes_unauth()
                 assert button_click, "The dropdown isn't open/closed after clicking the 'More' button"
 
-            @allure.title("""test_hpu_05.04 Verify switching of the 'ru', 'en' buttons in the Header 
+            @allure.title("""test_hpu_05.05 Verify switching of the 'ru', 'en' buttons in the Header 
             for an unauthorized user""")
-            def test_hpu_05_04_verify_unauth_ru_en_buttons_switching(self, driver, main_page_open):
+            def test_hpu_05_05_verify_unauth_ru_en_buttons_switching(self, driver, main_page_open):
                 page = hPage(driver)
                 text_ru = page.check_language_change_ru_unauth()
                 text_en = page.check_language_change_en_unauth()
