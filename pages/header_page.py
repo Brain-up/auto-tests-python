@@ -404,7 +404,7 @@ class HeaderPage(BasePage):
         return all(element.is_displayed() for element in self.get_ru_en_buttons_unauth_list())
 
 
-# Lists and properties of buttons for an UNAUTHORIZED user
+# Buttons clickability for an UNAUTHORIZED user
 
     @allure.step("""Check for language change to RU on the page after clicking the 'RU' button 
     for UNAUTHORIZED user --  ACTUAL""")
@@ -421,7 +421,7 @@ class HeaderPage(BasePage):
 
 
 
-# Lists and properties of buttons for an UNAUTHORIZED user
+# Text on buttons for an UNAUTHORIZED user
 
     @allure.step("Get text in buttons in the Header for an unauthorized user")
     def get_text_in_buttons_unauth(self):
