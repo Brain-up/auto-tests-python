@@ -403,6 +403,14 @@ class HeaderPage(BasePage):
     def check_ru_en_buttons_unauth_visibility(self):
         return all(element.is_displayed() for element in self.get_ru_en_buttons_unauth_list())
 
+    @allure.step("Check the More button is present in the Header for an UNAUTHORIZED user  --  ACTUAL")
+    def get_more_button_unauth(self):
+        return self.element_is_present(self.locators.MORE_BUTTON_UNAUTH)
+
+    @allure.step("Check the More button is visible for an UNAUTHORIZED user  --  ACTUAL")
+    def check_more_button_unauth_visibility(self):
+        return self.element_is_visible(self.locators.MORE_BUTTON_UNAUTH)
+
 
 # Buttons clickability for an UNAUTHORIZED user
 
