@@ -418,12 +418,15 @@ class HeaderPage(BasePage):
     def is_ru_button_clickable(self) -> bool:
         return bool(self.element_is_clickable(self.locators.RU_BUTTON_UNAUTH))
 
-
     @allure.step("""Check for language change to RU on the page after clicking the 'RU' button 
     for UNAUTHORIZED user --  ACTUAL""")
     def check_language_change_ru_unauth(self):
         self.click_on_ru_button()
         return self.element_is_present(self.locators2.START_UNAUTHORIZED_PAGE_TITLE).text
+
+    @allure.step("Check if the 'EN' button in the Header is clickable for UNAUTHORIZED user --  ACTUAL")
+    def is_en_button_clickable(self) -> bool:
+        return bool(self.element_is_clickable(self.locators.EN_BUTTON_UNAUTH))
 
     @allure.step("""Check for language change to EN on the page after clicking the button 'EN' 
     for UNAUTHORIZED user --  ACTUAL""")
